@@ -1,0 +1,27 @@
+INSERT INTO core.expenses (
+  category,
+  expense_name,
+  expense_reason,
+  amount,
+  bank_account_id,
+  payee,
+  payee_type,
+  expense_date,
+  payment_method,
+  is_imputation,
+  total_amount
+)
+VALUES (
+  {{ this.params.category }},
+  {{ this.params.expense_name }},
+  {{ this.params.expense_reason }},
+  {{ this.params.amount }},
+  {{ this.params.bank_account_id }},
+  {{ this.params.payee }},
+  {{ this.params.payee_type }},
+  {{ this.params.expense_date }},
+  {{ this.params.payment_method }},
+  {{ this.params.is_imputation }},
+  {{ this.params.total_amount }}
+)
+RETURNING id;

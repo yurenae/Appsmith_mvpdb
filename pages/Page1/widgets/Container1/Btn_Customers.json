@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "0px",
+  "bottomRow": 39,
+  "boxShadow": "none",
+  "buttonColor": "#3d3229",
+  "buttonVariant": "TERTIARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "person",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "fnlwe738vq",
+  "leftColumn": 8,
+  "minWidth": 120,
+  "mobileBottomRow": 11,
+  "mobileLeftColumn": 9,
+  "mobileRightColumn": 25,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "onClick": "{{storeValue('currentPage', 'Customers')}}",
+  "originalBottomRow": 39,
+  "originalTopRow": 35,
+  "parentColumnSpace": 3.7119140625,
+  "parentId": "x8dv1dbo68",
+  "parentRowSpace": 10,
+  "placement": "START",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 47,
+  "text": "𝐂𝐮𝐬𝐭𝐨𝐦𝐞𝐫𝐬",
+  "topRow": 35,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "ss5korvged",
+  "widgetName": "Btn_Customers"
+}

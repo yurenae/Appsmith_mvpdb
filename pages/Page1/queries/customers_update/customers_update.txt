@@ -1,0 +1,1 @@
+UPDATE core.customers SET name = '{{ edit_client_name_input.text }}', contact_name = '{{ edit_client_contact_input.text }}', phone = '{{ edit_client_phone_input.text }}', email = '{{ edit_client_email_input.text }}', billing_address = '{{ edit_client_billing_input.text }}', shipping_address = '{{ edit_client_shipping_input.text }}' WHERE id = {{ Tbl_Customers.selectedRow.id }}

@@ -1,0 +1,68 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 26,
+  "boxShadow": "none",
+  "defaultOptionValue": "GREEN",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "isDisabled": "{{ rdo_account.selectedOptionValue === 'caisse' }}",
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "hg06mwszw0",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelStyle": "BOLD",
+  "labelText": "Bank Name",
+  "labelTextSize": "1rem",
+  "labelWidth": 5,
+  "leftColumn": 1,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 14,
+  "mobileLeftColumn": 30,
+  "mobileRightColumn": 50,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "optionLabel": "label",
+  "optionValue": "value",
+  "originalBottomRow": 26,
+  "originalTopRow": 19,
+  "parentColumnSpace": 11.75,
+  "parentId": "5esamkn1u8",
+  "parentRowSpace": 10,
+  "placeholderText": "",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 30,
+  "serverSideFiltering": false,
+  "sourceData": "[\n  { \"label\": \"Attijariwafa Bank\", \"value\": \"Attijariwafa Bank\" },\n  { \"label\": \"Banque Populaire du Maroc (BCP Group)\", \"value\": \"Banque Populaire du Maroc (BCP Group)\" },\n  { \"label\": \"Bank of Africa (formerly BMCE)\", \"value\": \"Bank of Africa (formerly BMCE)\" },\n  { \"label\": \"Al Barid Bank\", \"value\": \"Al Barid Bank\" },\n  { \"label\": \"CIH Bank (Crédit Immobilier et Hôtelier)\", \"value\": \"CIH Bank (Crédit Immobilier et Hôtelier)\" },\n  { \"label\": \"Crédit Agricole du Maroc\", \"value\": \"Crédit Agricole du Maroc\" },\n  { \"label\": \"BMCI (part of BNP Paribas)\", \"value\": \"BMCI (part of BNP Paribas)\" },\n  { \"label\": \"Société Générale Maroc\", \"value\": \"Société Générale Maroc\" },\n  { \"label\": \"Citibank Morocco\", \"value\": \"Citibank Morocco\" },\n  { \"label\": \"CFG Bank\", \"value\": \"CFG Bank\" },\n  { \"label\": \"Assafa Bank\", \"value\": \"Assafa Bank\" },\n  { \"label\": \"Umnia Bank\", \"value\": \"Umnia Bank\" }\n]",
+  "topRow": 19,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "foemkvxmqx",
+  "widgetName": "SelectAcctCurrency"
+}

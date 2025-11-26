@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68fe6167d6a22b3b69e68073_9b3454a8-f684-4592-b04b-10980fabcaf5",
+  "id": "Page1_Projects_actions_E",
+  "unpublishedCollection": {
+    "name": "Projects_actions_E",
+    "pageId": "Page1",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "editProjectData",
+        "value": "{}"
+      }
+    ]
+  }
+}

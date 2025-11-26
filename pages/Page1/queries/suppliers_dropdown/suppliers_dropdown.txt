@@ -1,0 +1,7 @@
+SELECT
+    id AS value, 
+    name AS label 
+FROM 
+    core.suppliers
+ORDER BY 
+    name;

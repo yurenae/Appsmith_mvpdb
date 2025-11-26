@@ -1,0 +1,70 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 15,
+  "defaultSelectedValues": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onSelectionChange"
+    }
+  ],
+  "flexVerticalAlignment": "start",
+  "isDisabled": false,
+  "isInline": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "6wmkuj3yg8",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelStyle": "BOLD",
+  "labelText": "Payment Method",
+  "labelTextSize": "1rem",
+  "labelWidth": 5,
+  "leftColumn": 32,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 32,
+  "mobileRightColumn": 55,
+  "mobileTopRow": 16,
+  "needsErrorInfo": false,
+  "onSelectionChange": "",
+  "options": [
+    {
+      "label": "Cash",
+      "value": "CASH"
+    },
+    {
+      "label": "Bank",
+      "value": "BANK"
+    },
+    {
+      "label": "Mixed Payment",
+      "value": "MIXED_PAYMENT"
+    }
+  ],
+  "originalBottomRow": 15,
+  "originalTopRow": 8,
+  "parentColumnSpace": 10.5625,
+  "parentId": "gu61vzgjan",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 62,
+  "topRow": 8,
+  "type": "CHECKBOX_GROUP_WIDGET",
+  "version": 2,
+  "widgetId": "wm85f28m0u",
+  "widgetName": "CheckboxGroupTrxType"
+}

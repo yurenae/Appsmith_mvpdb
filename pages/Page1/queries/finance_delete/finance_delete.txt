@@ -1,0 +1,4 @@
+DELETE FROM
+  core.financial_transactions
+WHERE
+  id = {{TransactionsTable.selectedRow.id}};

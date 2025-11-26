@@ -1,0 +1,38 @@
+WITH LatestCost AS (
+    -- 1. Find the last recorded positive purchase cost for every SKU
+    SELECT DISTINCT ON (sku)
+        sku,
+        unit_cost_mad AS latest_unit_cost
+    FROM 
+        core.stock_ledger
+    WHERE 
+        unit_cost_mad IS NOT NULL 
+        AND unit_cost_mad > 0 
+    ORDER BY 
+        sku, ledger_id DESC
+),
+RemainingStock AS (
+    -- 2. Calculate the net remaining quantity for every SKU/Warehouse group
+    SELECT
+        cs.sku,
+        SUM(cs.qty) AS net_qty
+    FROM 
+        core.stock_ledger cs
+    -- Join necessary tables to access the deletion flags
+    JOIN core.products p ON p.sku = cs.sku
+    JOIN core.warehouses w ON w.warehouse_id = cs.warehouse_id
+    WHERE
+        p.is_active = TRUE         -- EXCLUDE soft-deleted products
+        AND w.archived_at IS NULL  -- EXCLUDE archived warehouses
+    GROUP BY 
+        cs.sku, cs.warehouse_id 
+    HAVING 
+        SUM(cs.qty) <> 0 
+)
+-- 3. Final calculation: Sum (Remaining Qty * Latest Cost)
+SELECT
+    COALESCE(SUM(rs.net_qty * lc.latest_unit_cost), 0) AS total_stock_value_mad
+FROM 
+    RemainingStock rs
+JOIN 
+    LatestCost lc ON rs.sku = lc.sku;

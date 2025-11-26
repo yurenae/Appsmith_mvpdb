@@ -1,0 +1,13 @@
+WITH iss AS (
+  SELECT SUM(0 - qty) AS mat_qty, SUM((0 - qty) * 1.0) AS mat_units
+  FROM core.stock_ledger
+  WHERE trx_type='ISS' AND ref=('WO-' || {{ TblWO.selectedRow?.woid || 0 }})
+), cost AS (
+  SELECT SUM(amount_mad) AS other_costs
+  FROM core.wo_costs WHERE woid={{ TblWO.selectedRow?.woid || 0 }}
+)
+SELECT
+  {{ TblWO.selectedRow?.woid || 0 }} AS woid,
+  COALESCE(iss.mat_units,0) AS issued_units,
+  COALESCE(cost.other_costs,0) AS other_costs_mad
+FROM iss, cost;

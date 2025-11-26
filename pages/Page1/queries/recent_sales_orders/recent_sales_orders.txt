@@ -1,0 +1,4 @@
+SELECT so_number AS order, so_date AS date, status
+FROM core.sales_orders
+ORDER BY so_id DESC
+LIMIT 10;

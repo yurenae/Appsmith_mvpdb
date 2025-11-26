@@ -1,0 +1,1 @@
+INSERT INTO core.customers (name, contact_name, phone, email, billing_address, shipping_address) VALUES ('{{ new_client_name_input.text }}', '{{ new_client_contact_input.text }}', '{{ new_client_phone_input.text }}', '{{ new_client_email_input.text }}', '{{ new_client_billing_input.text }}', '{{ new_client_shipping_input.text }}')

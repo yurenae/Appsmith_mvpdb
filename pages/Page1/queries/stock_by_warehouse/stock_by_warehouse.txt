@@ -1,0 +1,13 @@
+SELECT 
+    w.wh_code AS x,  -- Alias for the warehouse code (the category label on the X-axis)
+    SUM(cs.qty) AS y -- Alias for the total stock quantity (the value on the Y-axis)
+FROM 
+    core.current_stock cs
+JOIN 
+    core.warehouses w 
+ON 
+    w.warehouse_id = cs.warehouse_id
+GROUP BY 
+    w.wh_code
+ORDER BY 
+    w.wh_code;

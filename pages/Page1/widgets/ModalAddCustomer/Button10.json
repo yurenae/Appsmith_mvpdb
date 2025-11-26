@@ -1,0 +1,49 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 40,
+  "boxShadow": "none",
+  "buttonColor": "#1e3a8a",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "4nwdy7s5ie",
+  "leftColumn": 43,
+  "minWidth": 120,
+  "mobileBottomRow": 40,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 36,
+  "needsErrorInfo": false,
+  "onClick": "{{customers_insert.run().then(() => {\n  customers_list.run();\n});\nresetWidget(\"ModalAddCustomer\", true).then(() => {\n  closeModal(ModalAddCustomer.name);\n});}}",
+  "originalBottomRow": 40,
+  "originalTopRow": 36,
+  "parentColumnSpace": 11.625,
+  "parentId": "me6yf5b22o",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Save",
+  "topRow": 36,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "cqahr0e2cu",
+  "widgetName": "Button10"
+}

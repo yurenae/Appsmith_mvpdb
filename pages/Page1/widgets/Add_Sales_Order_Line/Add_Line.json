@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 29,
+  "boxShadow": "none",
+  "buttonColor": "#1e3a8a",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "76qzc2cx8u",
+  "leftColumn": 46,
+  "minWidth": 120,
+  "mobileBottomRow": 33,
+  "mobileLeftColumn": 46,
+  "mobileRightColumn": 62,
+  "mobileTopRow": 29,
+  "needsErrorInfo": false,
+  "onClick": "{{\nsol_insert.run(\n  () => {\n    closeModal(\"Add_Sales_Order_Line\");\n    resetWidget(\"SelectSkuSOL\", true);\n    resetWidget(\"InputNameSOL\", true);\n    resetWidget(\"NumQtySOL\", true);\n    sol_list.run();\n    showAlert(\"✅ Sales Order Line added successfully!\", \"success\");\n  },\n  (err) => showAlert(\"❌ Error: \" + err.message, \"error\")\n);\n}}\n",
+  "parentColumnSpace": 12.28125,
+  "parentId": "1bjak3isgg",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 62,
+  "text": "Add Line",
+  "topRow": 25,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "xgfwluaq84",
+  "widgetName": "Add_Line"
+}

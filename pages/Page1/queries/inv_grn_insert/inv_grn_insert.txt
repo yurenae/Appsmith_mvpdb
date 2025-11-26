@@ -1,0 +1,24 @@
+INSERT INTO core.stock_ledger (
+    sku, 
+    warehouse_id, 
+    qty, 
+    uom, 
+    trx_type, 
+    ref, 
+    unit_cost_mad, 
+    note, 
+    supplier_id,
+    payment_due_date
+)
+VALUES (
+    '{{ SelectSkuGRN.selectedOptionValue || "" }}',
+    {{ SelectWhGRN.selectedOptionValue || null }},
+    {{ NumQtyGRN.text || 0 }},
+    '{{ SelectUomGRN.selectedOptionValue || "pcs" }}',
+    'GRN',
+    '{{ InputRefGRN.text || "GRN-" + moment().format("YYYYMMDD-HHmmss") }}',
+    {{ NumUnitCostGRN.text || 0 }},
+    '{{ InputNoteGRN.text || null }}',
+    {{ SelectSupplierGRN.selectedOptionValue || null }},
+    '{{ TextPaymentDueDate.text.split(': ')[1] || TextPaymentDueDate.text }}'
+);

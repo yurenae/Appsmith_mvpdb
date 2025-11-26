@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 34,
+  "boxShadow": "none",
+  "buttonColor": "#1e3a8a",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "fq0b64afbz",
+  "leftColumn": 38,
+  "minWidth": 120,
+  "mobileBottomRow": 33,
+  "mobileLeftColumn": 44,
+  "mobileRightColumn": 60,
+  "mobileTopRow": 29,
+  "needsErrorInfo": false,
+  "onClick": "{{\nprod_insert.run(\n  () => {\n    closeModal(\"Add_Prod_Modal\");\n    resetWidget(\"InputSku\", true);\n    resetWidget(\"InputProdName\", true);\n    resetWidget(\"SelectUom\", true);\n    resetWidget(\"NumStdCost\", true);\n    prod_list.run();\n    showAlert(\"✅ Product added successfully!\", \"success\");\n  },\n  (err) => showAlert(\"❌ Error: \" + err.message, \"error\")\n);\n}}\n",
+  "parentColumnSpace": 9.09375,
+  "parentId": "w5fopffjiz",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Save",
+  "topRow": 30,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "k5txo9uztp",
+  "widgetName": "prod_save"
+}

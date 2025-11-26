@@ -1,0 +1,12 @@
+UPDATE core.projects
+SET
+  code = {{ this.params.code ? `'${this.params.code}'` : 'code' }},
+  name = '{{ this.params.name }}',
+  client_name = {{ this.params.client_name ? `'${this.params.client_name}'` : 'client_name' }},
+  start_date = {{ this.params.start_date ? `'${this.params.start_date}'` : 'start_date' }},
+  end_date = {{ this.params.end_date ? `'${this.params.end_date}'` : 'end_date' }},
+  status = {{ this.params.status ? `'${this.params.status}'` : 'status' }},
+  quoted_amount = {{ this.params.quoted_amount || 'quoted_amount' }},
+  updated_at = NOW()
+WHERE id = {{ this.params.project_id }}
+RETURNING *;

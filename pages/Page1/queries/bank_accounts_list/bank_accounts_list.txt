@@ -1,0 +1,31 @@
+SELECT
+    ba.id,
+    ba.name,
+    ba.account_number,
+    ba.bank_name,
+    ba.account_type, -- 'bank' or 'caisse'
+    ba.balance
+FROM
+    core.bank_accounts ba
+LEFT JOIN
+    (
+        -- Subquery to calculate the NET total movements (inflows minus outflows) for EACH account
+        SELECT
+            ft.bank_account_id,
+            SUM(
+                CASE
+                    -- Payments/Outflows are negative (SUPPLIER_PAYMENT)
+                    WHEN ft.transaction_type = 'SUPPLIER_PAYMENT' THEN ft.amount * -1
+                    -- Receipts/Inflows are positive (CUSTOMER_RECEIPT)
+                    WHEN ft.transaction_type = 'CUSTOMER_RECEIPT' THEN ft.amount
+                    -- Transfers (where the sign is already correct)
+                    WHEN ft.transaction_type = 'ACCOUNT_TRANSFER' THEN ft.amount
+                    ELSE 0
+                END
+            ) AS net_movements
+        FROM
+            core.financial_transactions ft
+        GROUP BY ft.bank_account_id
+    ) AS ft_sum ON ft_sum.bank_account_id = ba.id
+
+ORDER BY ba.name;

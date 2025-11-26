@@ -1,0 +1,31 @@
+INSERT INTO core.direct_expenses (
+  project_id,
+  expense_category,
+  expense_name,
+  description,
+  quantity,
+  unit,
+  unit_price,
+  total_amount,
+  payee,
+  payment_method,
+  bank_account_id,
+  expense_date,
+  notes
+)
+VALUES (
+  {{ Number(ddl_project.selectedOptionValue) || null }},
+  '{{ ddl_expense_category.selectedOptionValue || "" }}',
+  '{{ inp_expenses_name.text || "" }}',
+  '{{ inp_description.text || "" }}',
+  {{ Number(inp_quantity.text) || 0 }},
+  '{{ ddl_uom.selectedOptionValue || "" }}',
+  {{ Number(inp_unit_price.text) || 0 }},
+  {{ (Number(inp_quantity.text) || 0) * (Number(inp_unit_price.text) || 0) }},
+  '{{ input_payee.text || "" }}',
+  '{{ ddl_payment_methods.selectedOptionValue || "" }}',
+  {{ Number(ddl_account.selectedOptionValue) || null }},
+  '{{ dp_expenses_dates.selectedDate || new Date().toISOString().split("T")[0] }}',
+  '{{ inp_notes_e.text || "" }}'
+)
+RETURNING id;

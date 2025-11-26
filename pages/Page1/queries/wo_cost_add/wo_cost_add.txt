@@ -1,0 +1,7 @@
+INSERT INTO core.wo_costs (woid, cost_type, amount_mad, note)
+VALUES (
+  {{ TblWO.selectedRow?.woid }},
+  {{ SelectCostType.selectedOptionValue }},
+  {{ NumCostAmount.text }},
+  {{ InputCostNote.text || null }}
+);

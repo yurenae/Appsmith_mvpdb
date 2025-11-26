@@ -1,0 +1,3 @@
+UPDATE core.work_orders
+SET status='Done', end_actual=now()
+WHERE woid={{ TblWO.selectedRow?.woid }};

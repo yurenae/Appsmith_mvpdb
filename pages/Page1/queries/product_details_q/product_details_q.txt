@@ -1,0 +1,7 @@
+SELECT
+    uom,
+    std_cost_mad
+FROM
+    core.products
+WHERE
+    sku = '{{ SelectSkuGRN.selectedOptionValue }}';

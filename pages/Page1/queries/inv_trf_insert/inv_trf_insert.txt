@@ -1,0 +1,31 @@
+-- Query Name: inv_trf_insert (FIXED: Inherits Supplier ID and Cost)
+WITH source_deduction AS (
+    INSERT INTO core.stock_ledger
+        (sku, warehouse_id, qty, uom, trx_type, ref, note, supplier_id, unit_cost_mad) -- ADDED supplier_id, unit_cost_mad
+    VALUES
+        (
+            {{ SelectSkuTRF.selectedOptionValue || null }},
+            {{ SelectWhFromTRF.selectedOptionValue || null }},
+            (0 - {{ NumQtyTRF.text || 0 }}::numeric), -- Ensure Qty is numeric and negative
+            {{ SelectUomTRF.selectedOptionValue || 'pcs' }},
+            'TRF',
+            {{ InputRefTRF.text || 'TRF-' || moment().format('YYYYMMDD-HHmmss') }},
+            {{ InputNoteTRF.text || null }},
+            {{ get_supplier_id_for_sku_trf.data[0]?.supplier_id || null }}, -- FIX: Inherited Supplier ID
+            0.00  -- Transfers have no cost change
+        )
+    RETURNING ref
+)
+INSERT INTO core.stock_ledger
+    (sku, warehouse_id, qty, uom, trx_type, ref, note, supplier_id, unit_cost_mad) -- ADDED supplier_id, unit_cost_mad
+SELECT
+    {{ SelectSkuTRF.selectedOptionValue || null }},
+    {{ SelectWhToTRF.selectedOptionValue || null }},
+    {{ NumQtyTRF.text || 0 }}::numeric, -- Ensure Qty is numeric and positive
+    {{ SelectUomTRF.selectedOptionValue || 'pcs' }},
+    'TRF',
+    sd.ref,
+    {{ InputNoteTRF.text || null }},
+    {{ get_supplier_id_for_sku_trf.data[0]?.supplier_id || null }}, -- FIX: Inherited Supplier ID
+    0.00
+FROM source_deduction sd;

@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 57,
+  "boxShadow": "none",
+  "buttonColor": "#1e3a8a",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "76qzc2cx8u",
+  "leftColumn": 46,
+  "minWidth": 120,
+  "mobileBottomRow": 46,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 42,
+  "needsErrorInfo": false,
+  "onClick": "{{\ninv_trf_insert.run(() => {\n    current_stock_q.run();\n\n    resetWidget(\"SelectSkuTRF\", true);\n    resetWidget(\"SelectWhFromTRF\", true);\n    resetWidget(\"SelectWhToTRF\", true);\n    resetWidget(\"NumQtyTRF\", true);\n    resetWidget(\"SelectUomTRF\", true);\n    resetWidget(\"InputRefTRF\", true);\n    resetWidget(\"InputNoteTRF\", true);\n\n    showAlert(\"Stock transferred successfully!\", \"success\");\n  },\n  (error) => {\n    showAlert(\"Error: \" + error.message, \"error\");\n  }\n);\n}}\n",
+  "parentColumnSpace": 14.87890625,
+  "parentId": "sjvp6o9f0e",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 62,
+  "text": "Transfer Stock",
+  "topRow": 51,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "can817gz9n",
+  "widgetName": "btn_transfer"
+}

@@ -1,0 +1,10 @@
+UPDATE core.suppliers 
+SET 
+    name = '{{ edit_supplier_name_input.text }}', 
+    contact_name = '{{ edit_supplier_contact_input.text }}', 
+    phone = '{{ edit_supplier_phone_input.text }}', 
+    email = '{{ edit_supplier_email_input.text }}', 
+    address = '{{ edit_supplier_address_input.text }}',
+    payment_terms = '{{ edit_supplier_terms_input.selectedOptionValue }}' -- <-- CRITICAL ADDITION
+WHERE 
+    id = {{ Tbl_Suppliers.selectedRow.id }};

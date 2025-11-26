@@ -1,0 +1,5 @@
+UPDATE core.warehouses 
+SET 
+    archived_at = NOW() 
+WHERE 
+    warehouse_id = {{ TblWh.selectedRow?.warehouse_id }};

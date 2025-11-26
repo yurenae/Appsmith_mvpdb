@@ -1,0 +1,23 @@
+-- Query Name: inv_adj_insert (FIXED: Inserts corrected data)
+INSERT INTO core.stock_ledger (
+    sku, 
+    warehouse_id, 
+    qty, 
+    uom, 
+    trx_type, 
+    ref, 
+    note, 
+    unit_cost_mad, 
+    supplier_id -- CRITICAL: Added supplier_id
+)
+VALUES (
+    {{ SelectSkuAdj.selectedOptionValue || null }},
+    {{ SelectWhAdj.selectedOptionValue || null }},
+    {{ NumQtyAdj.text || 0 }}::numeric, -- New Qty (positive or negative adjustment)
+    {{ SelectUomAdj.selectedOptionValue || 'pcs' }},
+    'ADJ',
+    {{ InputRefAdj.text || 'ADJ-' || moment().format('YYYYMMDD-HHmmss') }},
+    {{ InputNoteAdj.text || null }},
+    {{ NumUnitCostAdj.text || 0 }}::numeric, -- New Unit Cost
+    {{ get_latest_ledger_details_adj.data[0]?.supplier_id || null }} -- Inherit original supplier
+);

@@ -1,0 +1,11 @@
+SELECT 
+    COALESCE(SUM(cs.qty), 0) AS qty 
+FROM 
+    core.current_stock cs
+JOIN
+    core.products p ON p.sku = cs.sku
+JOIN
+    core.warehouses w ON w.warehouse_id = cs.warehouse_id
+WHERE
+    p.is_active = TRUE         -- Only count active products
+    AND w.archived_at IS NULL;  -- Only count stock in non-archived warehouses

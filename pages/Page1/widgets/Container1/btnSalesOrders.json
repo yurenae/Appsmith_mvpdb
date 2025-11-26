@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "0px",
+  "bottomRow": 49,
+  "boxShadow": "none",
+  "buttonColor": "#3d3229",
+  "buttonVariant": "TERTIARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "clipboard",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "fnlwe738vq",
+  "leftColumn": 8,
+  "minWidth": 120,
+  "mobileBottomRow": 11,
+  "mobileLeftColumn": 9,
+  "mobileRightColumn": 25,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "onClick": "{{storeValue('currentPage', 'Sales Orders')}}",
+  "originalBottomRow": 49,
+  "originalTopRow": 45,
+  "parentColumnSpace": 3.7119140625,
+  "parentId": "x8dv1dbo68",
+  "parentRowSpace": 10,
+  "placement": "START",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 47,
+  "text": "𝐒𝐚𝐥𝐞𝐬 𝐎𝐫𝐝𝐞𝐫𝐬",
+  "topRow": 45,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "7mtoh65fm0",
+  "widgetName": "btnSalesOrders"
+}

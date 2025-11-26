@@ -1,0 +1,22 @@
+INSERT INTO core.stock_ledger (
+  sku,
+  warehouse_id,
+  qty,
+  uom,
+  trx_type,
+  ref,
+  note,
+  supplier_id,
+  unit_cost_mad
+)
+VALUES (
+  {{ SelectSkuIssue.selectedOptionValue }},
+  {{ SelectWhIssue.selectedOptionValue }},
+  (0 - {{ Number(NumQtyIssue.text || 0) }}::numeric),
+  {{ `'${SelectUomIssue.selectedOptionValue || "pcs"}'` }},
+  'ISS',
+  ('WO-' || {{ TblWO.selectedRow.woid }}),
+  {{ InputNoteIssue.text ? `'${InputNoteIssue.text}'` : 'NULL' }},
+  {{ get_supplier_id_for_sku_issue.data[0]?.supplier_id || 'NULL' }},
+  0.00
+);

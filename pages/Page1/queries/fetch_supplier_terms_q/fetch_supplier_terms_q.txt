@@ -1,0 +1,6 @@
+SELECT 
+    CAST(payment_terms AS INTEGER) AS term_days
+FROM 
+    core.suppliers
+WHERE 
+    id = {{ SelectSupplierGRN.selectedOptionValue }}; -- Uses the existing GRN supplier widget

@@ -1,0 +1,54 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 88,
+  "boxShadow": "none",
+  "buttonColor": "#fdec35",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "76qzc2cx8u",
+  "leftColumn": 39,
+  "minWidth": 120,
+  "mobileBottomRow": 65,
+  "mobileLeftColumn": 42,
+  "mobileRightColumn": 58,
+  "mobileTopRow": 61,
+  "needsErrorInfo": false,
+  "onClick": "{{\nwo_set_done.run(() => {\n    wo_list.run();\n\n    showAlert(\"Work order marked as done!\", \"success\");\n  },\n  (error) => {\n    showAlert(\"Error: \" + error.message, \"error\");\n  }\n);\n}}\n",
+  "originalBottomRow": 88,
+  "originalTopRow": 82,
+  "parentColumnSpace": 15.19140625,
+  "parentId": "l5vi0fnwds",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Mark WO Done",
+  "topRow": 82,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "wg4zm0cykg",
+  "widgetName": "Mark_WO_Done_btn"
+}

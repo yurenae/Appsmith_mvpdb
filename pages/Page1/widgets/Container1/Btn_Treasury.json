@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "0px",
+  "bottomRow": 59,
+  "boxShadow": "none",
+  "buttonColor": "#3d3229",
+  "buttonVariant": "TERTIARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "dollar",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "fnlwe738vq",
+  "leftColumn": 8,
+  "minWidth": 120,
+  "mobileBottomRow": 11,
+  "mobileLeftColumn": 9,
+  "mobileRightColumn": 25,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "onClick": "{{storeValue('currentPage', 'Treasury')}}",
+  "originalBottomRow": 59,
+  "originalTopRow": 55,
+  "parentColumnSpace": 3.7119140625,
+  "parentId": "x8dv1dbo68",
+  "parentRowSpace": 10,
+  "placement": "START",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 47,
+  "text": "𝐓𝐫𝐞𝐚𝐬𝐮𝐫𝐲",
+  "topRow": 55,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "fthh64nlt9",
+  "widgetName": "Btn_Treasury"
+}

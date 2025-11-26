@@ -1,0 +1,4 @@
+UPDATE core.bank_accounts
+SET balance = balance + {{ this.params.amount }}
+WHERE id = {{ this.params.account_id }};
+

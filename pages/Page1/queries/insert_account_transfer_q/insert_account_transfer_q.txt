@@ -1,0 +1,18 @@
+INSERT INTO core.financial_transactions (
+    transaction_date,
+    amount,
+    transaction_type,
+    reference_doc_type,
+    reference_doc_id,
+    bank_account_id,
+    note
+)
+VALUES (
+    NOW(),
+    {{ this.params.amount }},
+    {{ this.params.transaction_type }},
+    {{ this.params.reference_doc_type }},
+    {{ this.params.reference_doc_id ?? 0 }},
+    {{ this.params.bank_account_id }},
+    {{ this.params.note ?? "'.'" }}
+);

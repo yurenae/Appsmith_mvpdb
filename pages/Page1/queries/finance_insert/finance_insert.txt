@@ -1,0 +1,18 @@
+INSERT INTO core.financial_transactions (
+    bank_account_id,
+    transaction_date,
+    amount,
+    transaction_type,
+    reference_doc_id,
+    reference_doc_type
+)
+VALUES (
+    {{ this.params.account_id }},
+    '{{ DatePickerTrx.selectedDate }}',
+    {{ this.params.amount }},
+    '{{ SelectTrxType.selectedOptionValue }}',
+    -- If it's a customer receipt, save the SO ID; otherwise, save the Supplier ID
+    {{ SelectTrxType.selectedOptionValue == 'CUSTOMER_RECEIPT' ? SelectSalesOrderTrx.selectedOptionValue : SelectSupplierTrx.selectedOptionValue }}, 
+    -- If it's a customer receipt, the reference document is SALES_ORDER; otherwise, it's GRN
+    {{ SelectTrxType.selectedOptionValue == 'CUSTOMER_RECEIPT' ? 'SALES_ORDER' : 'GRN' }}
+);

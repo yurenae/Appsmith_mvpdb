@@ -1,0 +1,7 @@
+SELECT 
+    status AS x,       -- Renames the status (label for the donut slice) to 'x'
+    COUNT(*) AS y      -- Renames the count (value/size of the donut slice) to 'y'
+FROM 
+    core.work_orders
+GROUP BY 
+    status;

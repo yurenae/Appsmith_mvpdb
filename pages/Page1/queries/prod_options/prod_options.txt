@@ -1,0 +1,2 @@
+SELECT sku AS value, (sku || ' — ' || name) AS label
+FROM core.products ORDER BY sku;

@@ -1,0 +1,18 @@
+SELECT
+    so.so_id,
+    so.so_number,
+    so.so_date,
+    so.ship_to,
+    so.status,
+    so.payment_method,
+    so.client_wo_ref,
+    so.note,
+    so.total_amount,
+    c.name AS customer_name 
+FROM 
+    core.sales_orders so
+LEFT JOIN
+    core.customers c ON so.customer_id = c.id
+ORDER BY so.so_id DESC
+LIMIT {{ TblSO.pageSize || 20 }}
+OFFSET {{ ((TblSO.pageNo || 1) - 1) * (TblSO.pageSize || 20) }};

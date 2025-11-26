@@ -1,0 +1,19 @@
+SELECT 
+  de.id,
+  de.expense_date,
+  de.expense_name,
+  de.expense_category,
+  de.total_amount,
+  de.payment_method,
+  de.payee,
+  b.name AS bank_name,           -- shows account name (bank or caisse)
+  p.id AS project_id,
+  p.name AS project_name
+FROM 
+  core.direct_expenses AS de
+LEFT JOIN 
+  core.projects AS p ON de.project_id = p.id
+LEFT JOIN 
+  core.bank_accounts AS b ON de.bank_account_id = b.id
+ORDER BY 
+  de.expense_date DESC, de.id DESC;

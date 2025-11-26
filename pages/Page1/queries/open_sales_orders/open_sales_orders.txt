@@ -1,0 +1,6 @@
+SELECT 
+    COUNT(*) AS count 
+FROM 
+    core.sales_orders 
+WHERE 
+    status IN ('Draft', 'Confirmed') -- List all statuses you consider "open"

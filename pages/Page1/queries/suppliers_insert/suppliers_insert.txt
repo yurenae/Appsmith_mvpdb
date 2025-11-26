@@ -1,0 +1,16 @@
+INSERT INTO core.suppliers (
+    name, 
+    contact_name, 
+    phone, 
+    email, 
+    address,
+    payment_terms -- <-- CRITICAL ADDITION
+) 
+VALUES (
+    '{{ new_supplier_name_input.text }}', 
+    '{{ new_supplier_contact_input.text }}', 
+    '{{ new_supplier_phone_input.text }}', 
+    '{{ new_supplier_email_input.text }}', 
+    '{{ new_supplier_address_input.text }}',
+    '{{ SelectSupplierTerms.selectedOptionValue }}' -- <-- CRITICAL ADDITION
+);

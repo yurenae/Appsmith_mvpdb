@@ -1,0 +1,4 @@
+SELECT sol_id, so_id, line_no, sku, name, qty
+FROM core.sales_order_lines
+WHERE so_id = {{ TblSO.selectedRow.so_id || 0 }} -- CRITICAL FIX HERE
+ORDER BY line_no;

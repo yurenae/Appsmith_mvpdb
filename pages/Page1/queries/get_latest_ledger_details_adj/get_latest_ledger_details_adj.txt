@@ -1,0 +1,10 @@
+SELECT 
+    ledger_id, 
+    supplier_id 
+FROM core.stock_ledger
+WHERE 
+    sku = {{ SelectSkuAdj.selectedOptionValue }} 
+    AND warehouse_id = {{ SelectWhAdj.selectedOptionValue }}
+ORDER BY 
+    ledger_id DESC
+LIMIT 1;

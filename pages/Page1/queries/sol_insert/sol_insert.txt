@@ -1,0 +1,12 @@
+WITH next_no AS (
+  SELECT COALESCE(MAX(line_no),0)+1 AS n FROM core.sales_order_lines WHERE so_id={{ TblSO.selectedRow?.so_id || 0 }}
+)
+INSERT INTO core.sales_order_lines (so_id, line_no, sku, name, qty)
+SELECT
+  {{ TblSO.selectedRow?.so_id }},
+  next_no.n,
+  {{ SelectSkuSOL.selectedOptionValue }},
+  {{ InputNameSOL.text || '' }},
+  {{ NumQtySOL.text || 1 }}::numeric
+FROM next_no
+RETURNING sol_id;

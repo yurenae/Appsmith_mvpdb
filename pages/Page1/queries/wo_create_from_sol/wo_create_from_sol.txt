@@ -1,0 +1,6 @@
+INSERT INTO core.work_orders (so_id, sol_id, sku, qty, status, note)
+SELECT l.so_id, l.sol_id, l.sku, l.qty, 'Planned', 'WO from SO line'
+FROM core.sales_order_lines l
+WHERE l.sol_id={{ currentRow.sol_id }}
+  AND NOT EXISTS (SELECT 1 FROM core.work_orders w WHERE w.sol_id=l.sol_id)
+RETURNING woid;

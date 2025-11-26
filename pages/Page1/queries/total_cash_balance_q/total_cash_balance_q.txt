@@ -1,0 +1,4 @@
+SELECT 
+    COALESCE(SUM(balance), 0) AS accurate_total_cash
+FROM 
+    core.bank_accounts;

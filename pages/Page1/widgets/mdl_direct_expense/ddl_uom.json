@@ -1,0 +1,60 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 30,
+  "boxShadow": "none",
+  "defaultOptionValue": "GREEN",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "isDisabled": false,
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "54cgdy2npa",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelStyle": "BOLD",
+  "labelText": "Uom",
+  "labelTextSize": "1rem",
+  "labelWidth": 5,
+  "leftColumn": 31,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 30,
+  "mobileLeftColumn": 31,
+  "mobileRightColumn": 51,
+  "mobileTopRow": 23,
+  "needsErrorInfo": false,
+  "optionLabel": "label",
+  "optionValue": "value",
+  "parentColumnSpace": 10.5625,
+  "parentId": "hkbgowabwd",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 58,
+  "serverSideFiltering": false,
+  "sourceData": "[\n  { \"label\": \"pcs\", \"value\": \"pcs\" },\n  { \"label\": \"kg\", \"value\": \"kg\" },\n  { \"label\": \"g\", \"value\": \"g\" },\n  { \"label\": \"liters\", \"value\": \"liters\" },\n  { \"label\": \"m\", \"value\": \"m\" },\n  { \"label\": \"m²\", \"value\": \"m²\" },\n  { \"label\": \"hours\", \"value\": \"hours\" },\n  { \"label\": \"days\", \"value\": \"days\" },\n  { \"label\": \"set\", \"value\": \"set\" },\n  { \"label\": \"package\", \"value\": \"package\" },\n  { \"label\": \"other\", \"value\": \"other\" }\n]\n",
+  "topRow": 23,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "3lulif0jtq",
+  "widgetName": "ddl_uom"
+}

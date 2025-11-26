@@ -1,0 +1,27 @@
+SELECT 
+    e.id,
+    e.expense_date,
+    e.expense_name,
+    e.category AS expense_category,
+    e.total_amount,
+    e.payment_method,
+    e.payee,
+    ba.name AS bank_name,
+
+    ea.project_id,
+    p.name AS project_name,
+    ea.percentage,
+    ea.amount AS allocated_amount
+
+FROM core.expenses e
+LEFT JOIN core.bank_accounts ba 
+       ON ba.id = e.bank_account_id
+LEFT JOIN core.expense_allocations ea 
+       ON ea.expense_id = e.id
+LEFT JOIN core.projects p 
+       ON p.id = ea.project_id
+
+ORDER BY 
+    e.expense_date DESC,
+    e.id DESC,
+    ea.project_id;

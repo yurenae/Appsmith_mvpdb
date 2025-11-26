@@ -1,0 +1,33 @@
+WITH issued AS (
+    SELECT 
+        ref,
+        SUM(0 - qty) AS mat_qty,
+        SUM((0 - qty) * 1.0) AS mat_units
+    FROM core.stock_ledger
+    WHERE trx_type = 'ISS'
+    GROUP BY ref
+),
+wo_costs_sum AS (
+    SELECT
+        woid,
+        SUM(amount_mad) AS total_wo_costs
+    FROM core.wo_costs
+    GROUP BY woid
+)
+SELECT
+    w.woid,
+    w.sku,
+    p.name,
+    w.qty,
+    w.status,
+    w.so_id,
+    w.sol_id,
+    COALESCE(i.mat_units, 0) AS issued_units,         -- total materials issued
+    COALESCE(c.total_wo_costs, 0) AS total_wo_costs  -- total costs for this WO
+FROM core.work_orders w
+LEFT JOIN core.products p ON p.sku = w.sku
+LEFT JOIN issued i ON i.ref = ('WO-' || w.woid)      -- match ISS ref to WO
+LEFT JOIN wo_costs_sum c ON c.woid = w.woid
+ORDER BY w.woid DESC
+LIMIT {{ TblWO.pageSize || 20 }}
+OFFSET {{ ((TblWO.pageNo || 1) - 1) * (TblWO.pageSize || 20) }};

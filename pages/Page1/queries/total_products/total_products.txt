@@ -1,0 +1,7 @@
+-- Counts only the active products
+SELECT
+    COUNT(*) AS count
+FROM
+    core.products
+WHERE
+    is_active = TRUE; -- CRITICAL: Only count active products

@@ -1,0 +1,3 @@
+SELECT warehouse_id AS value, (wh_code || ' — ' || wh_name) AS label
+FROM core.warehouses
+ORDER BY wh_code;

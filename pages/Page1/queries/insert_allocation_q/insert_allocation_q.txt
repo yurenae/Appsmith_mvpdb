@@ -1,0 +1,9 @@
+INSERT INTO core.expense_allocations (
+  expense_id, project_id, percentage, amount
+)
+VALUES (
+  {{ this.params.expense_id }},
+  {{ this.params.project_id }},
+  {{ this.params.percentage }},
+  {{ this.params.amount }}
+);

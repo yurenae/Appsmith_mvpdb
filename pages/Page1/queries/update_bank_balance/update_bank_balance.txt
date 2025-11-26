@@ -1,0 +1,3 @@
+UPDATE core.bank_accounts
+SET balance = balance - {{ Number(inp_amount.text) }}
+WHERE id = {{ Number(ddl_bank.selectedOptionValue) }};

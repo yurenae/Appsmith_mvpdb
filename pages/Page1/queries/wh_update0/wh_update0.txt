@@ -1,0 +1,3 @@
+UPDATE core.warehouses
+SET wh_name = {{ InputWhNameEditModal.text }}
+WHERE warehouse_id = {{ TblWh.selectedRow.warehouse_id }};

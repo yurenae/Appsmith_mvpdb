@@ -1,0 +1,3 @@
+UPDATE core.products
+SET name={{ InputProdName.text }}, uom={{ SelectUom.selectedOptionValue || 'pcs' }}, std_cost_mad={{ NumStdCost.text || 0 }}
+WHERE sku={{ TblProd.selectedRow?.sku }};

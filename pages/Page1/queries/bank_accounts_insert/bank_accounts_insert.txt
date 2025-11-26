@@ -1,0 +1,23 @@
+INSERT INTO core.bank_accounts (
+    name,
+    account_number,
+    bank_name,
+    balance,
+    account_type
+)
+VALUES (
+    -- Name Logic: If Bank is selected, use InputAcctName. If Caisse, use Caisse_Name.
+    '{{ rdo_account.selectedOptionValue === "bank" ? InputAcctName.text : Caisse_Name.text }}',
+
+    -- Account Number Logic: Only banks have account numbers. Set to NULL/empty string for caisse.
+    '{{ rdo_account.selectedOptionValue === "bank" ? InputAcctNum.text : "" }}',
+
+    -- Bank Name Logic: Only banks have bank names. Set to NULL/empty string for caisse.
+    '{{ rdo_account.selectedOptionValue === "bank" ? SelectAcctCurrency.selectedOptionValue : "" }}',
+
+    -- Balance Logic: Use the initial balance input
+    {{ InputInitialBalance.text || 0 }},
+
+    -- Account Type Logic: Directly use the selected value ('bank' or 'caisse')
+    '{{ rdo_account.selectedOptionValue }}'
+);

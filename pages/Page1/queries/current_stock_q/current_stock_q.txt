@@ -1,0 +1,71 @@
+SELECT
+    cs.warehouse_id,
+    w.wh_code,
+    cs.sku,
+    p.name,
+
+    -- 1. LOOKUP: Supplier Name (Finds the latest supplier for the SKU)
+    (
+        SELECT s_lookup.name
+        FROM core.stock_ledger sl_lookup
+        JOIN core.suppliers s_lookup ON s_lookup.id = sl_lookup.supplier_id
+        WHERE sl_lookup.sku = cs.sku
+          AND sl_lookup.supplier_id IS NOT NULL
+        ORDER BY sl_lookup.ledger_id DESC
+        LIMIT 1
+    ) AS supplier_name,
+
+    SUM(cs.qty) AS remaining_qty,
+    p.uom,
+
+    -- 2. LOOKUP: Latest Unit Cost (Ignore 0 cost, order by PK)
+    (
+        SELECT sl_cost.unit_cost_mad
+        FROM core.stock_ledger sl_cost
+        WHERE sl_cost.sku = cs.sku
+          AND sl_cost.unit_cost_mad IS NOT NULL
+          AND sl_cost.unit_cost_mad > 0
+        ORDER BY sl_cost.ledger_id DESC
+        LIMIT 1
+    ) AS current_unit_cost,
+
+    -- 3. CALCULATION: Total Stock Value (Remaining Qty * Inherited Unit Cost)
+    SUM(cs.qty) * (
+        SELECT sl_cost_calc.unit_cost_mad
+        FROM core.stock_ledger sl_cost_calc
+        WHERE sl_cost_calc.sku = cs.sku
+          AND sl_cost_calc.unit_cost_mad IS NOT NULL
+          AND sl_cost_calc.unit_cost_mad > 0
+        ORDER BY sl_cost_calc.ledger_id DESC
+        LIMIT 1
+    ) AS total_stock_value,
+
+    -- 4. LOOKUP: Most recent payment due date
+    (
+        SELECT sl_due.payment_due_date
+        FROM core.stock_ledger sl_due
+        WHERE sl_due.sku = cs.sku
+          AND sl_due.payment_due_date IS NOT NULL
+        ORDER BY sl_due.ledger_id DESC
+        LIMIT 1
+    ) AS latest_payment_due_date
+
+FROM
+    core.stock_ledger cs
+JOIN
+    core.warehouses w ON w.warehouse_id = cs.warehouse_id
+JOIN
+    core.products p ON p.sku = cs.sku -- *** RE-ADDED JOIN TO PRODUCTS ***
+LEFT JOIN
+    core.suppliers s ON s.id = cs.supplier_id
+
+WHERE
+    -- *** CRITICAL SOFT-DELETE FILTER ***
+    p.is_active = TRUE                 -- Only show active products
+    AND w.archived_at IS NULL          -- Only show products in non-archived warehouses
+
+GROUP BY
+    cs.warehouse_id, w.wh_code, cs.sku, p.name, p.uom
+HAVING
+    SUM(cs.qty) <> 0
+ORDER BY w.wh_code, cs.sku;

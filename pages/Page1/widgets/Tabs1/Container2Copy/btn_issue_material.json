@@ -1,0 +1,50 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 88,
+  "boxShadow": "none",
+  "buttonColor": "#1e3a8a",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "76qzc2cx8u",
+  "leftColumn": 1,
+  "minWidth": 120,
+  "mobileBottomRow": 80,
+  "mobileLeftColumn": 3,
+  "mobileRightColumn": 19,
+  "mobileTopRow": 76,
+  "needsErrorInfo": false,
+  "onClick": "{{handleIssueMaterial.handleIssueMaterial();\ncurrent_stock_q.run().then(() => {\n  wo_list.run();\n});}}",
+  "originalBottomRow": 88,
+  "originalTopRow": 82,
+  "parentColumnSpace": 15.19140625,
+  "parentId": "l5vi0fnwds",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 25,
+  "text": "Issue Material",
+  "topRow": 82,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "2y5lepzx6r",
+  "widgetName": "btn_issue_material"
+}

@@ -1,0 +1,15 @@
+SELECT 
+    sku, 
+    name, 
+    uom, 
+    std_cost_mad
+FROM 
+    core.products
+WHERE 
+    is_active = TRUE -- CRITICAL: Only show products that are active
+ORDER BY 
+    sku
+LIMIT 
+    {{ TblProd.pageSize || 25 }}
+OFFSET 
+    {{ (TblProd.pageNo - 1) * (TblProd.pageSize || 25) }};

@@ -1,0 +1,23 @@
+INSERT INTO core.sales_orders (
+    customer_id,
+    so_date,
+    promised_date,
+    ship_to,
+    payment_method,
+    client_wo_ref,
+    status,
+    note,
+    total_amount -- <-- COLUMN ADDED HERE
+)
+VALUES (
+    {{ SelectCustomerSO.selectedOptionValue || null }},
+    {{ DpSODate.selectedDate || moment().format('YYYY-MM-DD') }},
+    {{ DpSOPromised.selectedDate || null }},
+    {{ InputShipTo.text || null }},
+    {{ SelectSOCurrency.selectedOptionValue || 'MAD' }},
+    {{ InputClientWORef.text || null }},
+    {{ SelectSOStatus.selectedOptionValue || 'Draft' }},
+    {{ InputSONote.text || null }},
+    {{ Input_TotalAmount.text || 0 }}::numeric -- <-- VALUE ADDED HERE AND CAST TO NUMERIC
+)
+RETURNING so_id, so_number;

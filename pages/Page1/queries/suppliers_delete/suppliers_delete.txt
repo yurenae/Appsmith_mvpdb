@@ -1,0 +1,1 @@
+DELETE FROM core.suppliers WHERE id = {{ Tbl_Suppliers.selectedRow.id }}

@@ -1,0 +1,15 @@
+SELECT 
+    so_id AS value, 
+    so_number || ' - ' || so_date AS label 
+FROM 
+    core.sales_orders
+WHERE 
+    -- 1. Safely filter by the selected Customer ID
+    customer_id = {{ SelectCustomerTrx.selectedOptionValue || 0 }} 
+    
+    -- 2. FIX: Filter only by statuses that require payment.
+    --    Assuming 'Confirmed' orders are the ones ready to be paid.
+    AND status IN ('Confirmed') 
+    
+    -- OPTIONAL: If you have a 'Paid' status, you would add an AND status <> 'Paid' here.
+ORDER BY so_number;

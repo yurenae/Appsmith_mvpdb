@@ -1,0 +1,66 @@
+SELECT
+    ft.id,
+    ft.transaction_date,
+    ft.amount,
+    ft.transaction_type,
+    ft.reference_doc_type,
+    ft.reference_doc_id,
+    ba.name AS bank_account_name,
+    ft.note,
+
+    -- FIXED: Show sales customer OR supplier OR direct expense payee
+    COALESCE(
+        cust.name,
+        supp.name,
+        de.payee
+    ) AS related_party_name,
+
+    CASE 
+        WHEN ba.account_type = 'caisse' THEN 'Cash'
+        ELSE 'Bank'
+    END AS payment_method_source
+
+FROM core.financial_transactions ft
+JOIN core.bank_accounts ba 
+    ON ft.bank_account_id = ba.id
+
+LEFT JOIN core.sales_orders so 
+    ON ft.reference_doc_type = 'SALES_ORDER'
+   AND ft.reference_doc_id = so.so_id
+
+LEFT JOIN core.customers cust 
+    ON so.customer_id = cust.id
+
+LEFT JOIN core.suppliers supp 
+    ON ft.reference_doc_type = 'GRN'
+   AND ft.reference_doc_id = supp.id
+
+LEFT JOIN core.direct_expenses de 
+    ON ft.reference_doc_type = 'DIRECT_EXPENSE'
+   AND ft.reference_doc_id = de.id
+
+
+UNION ALL
+
+
+-- Indirect expenses (old expense system)
+SELECT
+    1000000 + e.id AS id,
+    e.expense_date AS transaction_date,
+    -e.amount AS amount,
+    'EXPENSE_PAYMENT' AS transaction_type,
+    'EXPENSE' AS reference_doc_type,
+    e.id AS reference_doc_id,
+    b.name AS bank_account_name,
+    CONCAT(e.expense_name, ' - ', e.expense_reason) AS note,
+    e.payee AS related_party_name,
+    CASE 
+        WHEN b.account_type = 'caisse' THEN 'Cash'
+        ELSE 'Bank'
+    END AS payment_method_source
+
+FROM core.expenses e
+JOIN core.bank_accounts b 
+    ON e.bank_account_id = b.id
+
+ORDER BY transaction_date DESC, id DESC;

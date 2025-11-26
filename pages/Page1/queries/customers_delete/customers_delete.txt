@@ -1,0 +1,1 @@
+DELETE FROM core.customers WHERE id = {{ Tbl_Customers.selectedRow.id }}

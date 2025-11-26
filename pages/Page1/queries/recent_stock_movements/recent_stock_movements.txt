@@ -1,0 +1,4 @@
+SELECT ts::date AS date, trx_type AS type, sku, ref AS reference
+FROM core.stock_ledger
+ORDER BY ts DESC
+LIMIT 10;

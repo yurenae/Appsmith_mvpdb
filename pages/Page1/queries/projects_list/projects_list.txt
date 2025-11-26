@@ -1,0 +1,3 @@
+SELECT id, code, name, client_name, start_date, end_date, status, quoted_amount
+FROM core.projects
+ORDER BY start_date DESC NULLS LAST, id DESC;

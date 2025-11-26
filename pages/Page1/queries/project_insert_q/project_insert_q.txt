@@ -1,0 +1,11 @@
+INSERT INTO core.projects (code, name, client_name, start_date, end_date, status, quoted_amount)
+VALUES (
+  {{ this.params.code || null }},
+  '{{ this.params.name }}',
+  {{ this.params.client_name ? `'${this.params.client_name}'` : 'NULL' }},
+  {{ this.params.start_date ? `'${this.params.start_date}'` : 'NULL' }},
+  {{ this.params.end_date ? `'${this.params.end_date}'` : 'NULL' }},
+  {{ this.params.status ? `'${this.params.status}'` : "'active'" }},
+  {{ this.params.quoted_amount || 0 }}
+)
+RETURNING *;

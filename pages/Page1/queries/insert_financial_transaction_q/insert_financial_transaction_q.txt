@@ -1,0 +1,18 @@
+INSERT INTO core.financial_transactions (
+    bank_account_id,
+    transaction_date,
+    amount,
+    transaction_type,
+    reference_doc_id,
+    reference_doc_type
+)
+VALUES (
+    {{ this.params.account_id }}, -- This parameter will be controlled by JS
+    '{{ DatePickerTrx.selectedDate }}',
+    {{ this.params.amount }},      -- This parameter will be controlled by JS
+    '{{ SelectTrxType.selectedOptionValue }}',
+    -- Reference ID
+    {{ SelectTrxType.selectedOptionValue == 'CUSTOMER_RECEIPT' ? SelectSalesOrderTrx.selectedOptionValue : SelectSupplierTrx.selectedOptionValue }}, 
+    -- Reference Type
+    {{ SelectTrxType.selectedOptionValue == 'CUSTOMER_RECEIPT' ? 'SALES_ORDER' : 'GRN' }}
+);

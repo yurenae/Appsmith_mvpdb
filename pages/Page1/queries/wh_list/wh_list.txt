@@ -1,0 +1,14 @@
+SELECT 
+    warehouse_id, 
+    wh_code, 
+    wh_name
+FROM 
+    core.warehouses
+WHERE 
+    archived_at IS NULL -- CRITICAL: Only show warehouses that have NOT been archived
+ORDER BY 
+    warehouse_id DESC
+LIMIT 
+    {{ TblWh.pageSize || 25 }}
+OFFSET 
+    {{ ((TblWh.pageNo || 1) - 1) * (TblWh.pageSize || 25) }};

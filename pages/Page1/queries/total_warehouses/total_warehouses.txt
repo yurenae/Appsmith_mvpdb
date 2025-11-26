@@ -1,0 +1,7 @@
+-- Counts only the active (non-archived) warehouses
+SELECT
+    COUNT(*) AS count
+FROM
+    core.warehouses
+WHERE
+    archived_at IS NULL; -- CRITICAL: Only count non-archived warehouses

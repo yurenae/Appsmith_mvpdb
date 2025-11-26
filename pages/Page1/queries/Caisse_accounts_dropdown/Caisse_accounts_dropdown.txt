@@ -1,0 +1,9 @@
+SELECT
+    id AS value,
+    name AS label
+FROM
+    core.bank_accounts
+WHERE
+    account_type = 'caisse'
+ORDER BY
+    name;

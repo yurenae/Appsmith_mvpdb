@@ -1,0 +1,4 @@
+-- Query: call_update_balance_func_q
+UPDATE core.bank_accounts 
+SET balance = balance + {{ trx_delta }}
+WHERE id = {{ account_id }};
